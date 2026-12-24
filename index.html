@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="assets/lottie.min.js"></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
@@ -128,14 +129,16 @@
   .dooropen .frame { box-shadow: 0 0 110px rgba(255,195,100,.28), 0 40px 90px rgba(0,0,0,.7); }
 
   .interior {
-    position: absolute; inset: 0; overflow: hidden;
+    position: absolute; inset: 0; overflow: hidden; z-index: 1;
     background: radial-gradient(130% 90% at 50% 18%, #43301a 0%, #2a1d0f 45%, #150f08 100%);
   }
-  .interior::before {
-    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 16%;
-    background: linear-gradient(180deg, rgba(90,60,25,.0), rgba(35,22,8,.9));
-  }
-  .interior .treesvg { position: absolute; left: 6%; bottom: 8%; width: 42%; opacity: .95; }
+  .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .furn { z-index: 1; }
+  .treeL { position: absolute; left: -40%; bottom: 25.5%; width: 150%; height: 70%; z-index: 1; pointer-events: none; }
+  .yorkiewrap { position: absolute; left: 51%; bottom: 3.5%; width: 24%; z-index: 2; pointer-events: none; }
+  .yorkiewrap img { display: block; width: 100%; }
+  .huskywrap { position: absolute; left: 4%; bottom: 5%; width: 48%; z-index: 2; pointer-events: none; }
+  .huskywrap img { display: block; width: 100%; }
 
   .panel {
     position: absolute; inset: 0; z-index: 2;
@@ -170,8 +173,8 @@
 
   /* ---------- the gift (inside the doorway) ---------- */
   .giftpos {
-    position: absolute; bottom: 3%; left: 50%; z-index: 1;
-    transform: translateX(-50%) scale(.6);
+    position: absolute; bottom: 35.5%; left: 52%; z-index: 3;
+    transform: translateX(-50%) scale(.42);
     transform-origin: bottom center;
   }
   .gift { position: relative; width: 230px; height: 250px; animation: idle 2.8s ease-in-out infinite; }
@@ -217,10 +220,10 @@
     background: radial-gradient(circle at 35% 35%, #f6e2a8, #d4a93c);
   }
   .tag {
-    position: absolute; right: -10px; top: 96px;
+    position: absolute; right: -32px; top: 90px;
     background: #faf6ee; color: #70121c;
-    font-size: 14px; font-weight: 600; letter-spacing: .03em;
-    padding: 7px 12px; border-radius: 6px;
+    font-size: 24px; font-weight: 600; letter-spacing: .03em;
+    padding: 10px 16px; border-radius: 10px;
     transform: rotate(8deg);
     box-shadow: 0 6px 14px rgba(0,0,0,.35);
     z-index: 4;
@@ -505,17 +508,59 @@
   <div class="doorzoom">
     <div class="frame">
       <div class="interior">
-        <svg class="treesvg" viewBox="0 0 100 150" aria-hidden="true">
-          <polygon points="50,8 78,62 22,62" fill="#10281b"/>
-          <polygon points="50,38 86,102 14,102" fill="#133021"/>
-          <polygon points="50,72 94,140 6,140" fill="#163826"/>
-          <rect x="44" y="140" width="12" height="10" fill="#2c1d10"/>
-          <polygon points="50,8 53,2 56,8 50,12 44,8 47,2" fill="#e9c46a"/>
-          <circle cx="42" cy="55" r="2.5" fill="#f25c54"/><circle cx="60" cy="50" r="2.5" fill="#e9c46a"/>
-          <circle cx="34" cy="92" r="2.5" fill="#7fb3e3"/><circle cx="55" cy="85" r="2.5" fill="#f25c54"/>
-          <circle cx="70" cy="95" r="2.5" fill="#e9c46a"/><circle cx="28" cy="128" r="2.5" fill="#e9c46a"/>
-          <circle cx="50" cy="120" r="2.5" fill="#4f9d69"/><circle cx="74" cy="126" r="2.5" fill="#f25c54"/>
+        <svg class="scene" viewBox="0 0 280 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#523a24"/><stop offset="1" stop-color="#2e1f10"/>
+            </linearGradient>
+            <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#55361d"/><stop offset="1" stop-color="#201103"/>
+            </linearGradient>
+            <linearGradient id="tableG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9a6a3c"/><stop offset="1" stop-color="#6b4426"/>
+            </linearGradient>
+          </defs>
+
+          <!-- wall + garland -->
+          <rect x="0" y="0" width="280" height="302" fill="url(#wallG)"/>
+          <path d="M152,52 Q208,88 266,50" fill="none" stroke="#2c6e46" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="208" cy="71" r="3" fill="#c62834"/>
+          <circle cx="179" cy="63" r="2" fill="#e9c46a"/><circle cx="240" cy="62" r="2" fill="#e9c46a"/>
+
+          <!-- floor -->
+          <rect x="0" y="300" width="280" height="200" fill="url(#floorG)"/>
+          <rect x="0" y="296" width="280" height="8" fill="#3a2817"/>
+          <g stroke="#1c0f05" opacity=".3" stroke-width="2">
+            <line x1="0" y1="330" x2="280" y2="330"/><line x1="0" y1="362" x2="280" y2="362"/>
+            <line x1="0" y1="398" x2="280" y2="398"/><line x1="0" y1="438" x2="280" y2="438"/>
+            <line x1="0" y1="472" x2="280" y2="472"/>
+            <line x1="62" y1="330" x2="62" y2="362"/><line x1="190" y1="362" x2="190" y2="398"/>
+            <line x1="110" y1="438" x2="110" y2="472"/><line x1="226" y1="398" x2="226" y2="438"/>
+          </g>
+          <ellipse cx="140" cy="432" rx="118" ry="36" fill="#7e1f27"/>
+          <ellipse cx="140" cy="432" rx="102" ry="29" fill="none" stroke="#d4a93c" stroke-width="2" opacity=".65"/>
+
         </svg>
+
+        <!-- tree: free LottieFiles animation -->
+        <div class="treeL" id="treeL" aria-hidden="true"></div>
+
+        <!-- table + chair, in front of the tree -->
+        <svg class="scene furn" viewBox="0 0 280 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect x="70" y="348" width="10" height="74" fill="#5d3a1f"/>
+          <rect x="206" y="348" width="10" height="74" fill="#5d3a1f"/>
+          <rect x="60" y="330" width="166" height="20" fill="#6b4426"/>
+          <rect x="54" y="322" width="178" height="12" rx="3" fill="#8a5c33"/>
+          <rect x="54" y="322" width="178" height="3.5" rx="1.75" fill="#b07c45"/>
+        </svg>
+
+        <!-- the yorkie, on the floor next to the husky -->
+        <div class="yorkiewrap" aria-hidden="true"><img src="assets/yorkie.gif" alt=""></div>
+
+        <!-- the husky, sitting by the table -->
+        <div class="huskywrap" aria-hidden="true">
+          <img src="assets/husky-sit.gif" alt="">
+        </div>
         <div class="giftpos">
           <div class="gift" id="gift">
             <div class="lid">
@@ -621,6 +666,11 @@
   function burst() {
     var cx = window.innerWidth / 2;
     var cy = window.innerHeight / 2;
+    var g = document.getElementById('gift');
+    if (g) {
+      var r = g.getBoundingClientRect();
+      if (r.width > 0) { cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
+    }
     for (var i = 0; i < 180; i++) {
       var ang = Math.random() * Math.PI * 2;
       var spd = 3 + Math.random() * 9;
@@ -730,10 +780,10 @@
       setTimeout(function () { body.classList.add('arrived'); }, 1400);
       setTimeout(function () { setHint('Tap to open the door'); }, 3100);
     } else if (step === 1) {
-      step = 2; lockUntil = now + 1700;
+      step = 2; lockUntil = now + 2000;
       setHint('');
       body.classList.add('dooropen');
-      setTimeout(function () { setHint('Tap the gift 🎁'); }, 1500);
+      setTimeout(function () { setHint('Tap the gift 🎁'); }, 2500);
     } else if (step === 2) {
       step = 3;
       setHint('');
@@ -753,6 +803,21 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); advance(); }
   });
+
+  /* ---------- tree animation ---------- */
+  try {
+    if (window.lottie) {
+      var treeAnim = window.lottie.loadAnimation({
+        container: document.getElementById('treeL'),
+        renderer: 'svg', loop: false, autoplay: false,
+        path: 'assets/tree.json',
+        rendererSettings: { preserveAspectRatio: 'xMidYMax meet' }
+      });
+      treeAnim.addEventListener('DOMLoaded', function () {
+        treeAnim.goToAndStop(60, true);
+      });
+    }
+  } catch (e) { /* static room is fine */ }
 })();
 </script>
 </body>
