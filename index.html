@@ -602,9 +602,9 @@
     <div class="amount">$50</div>
     <div class="toline">for John &amp; Kris</div>
     <p class="note">
-      Your first Christmas in the new house deserves a new favorite spot &mdash;
-      breakfast &amp; coffee on me.
-      <span class="love">Love you both ❤</span>
+      You two have opened a lot of new doors lately &mdash; a wedding, a brand-new
+      home. This one&rsquo;s easier: breakfast&rsquo;s on me.
+      <span class="love">Love you both ❤ &mdash; Alex &amp; Karen</span>
     </p>
     <div class="finePrint">
       One card &middot; brunch &middot; dinner &middot; bakery &middot; bar<br>
@@ -778,12 +778,12 @@
       setHint('');
       body.classList.add('zooming');
       setTimeout(function () { body.classList.add('arrived'); }, 1400);
-      setTimeout(function () { setHint('Tap to open the door'); }, 3100);
+      setTimeout(function () { if (step === 1) setHint('Tap to open the door'); }, 3100);
     } else if (step === 1) {
       step = 2; lockUntil = now + 2000;
       setHint('');
       body.classList.add('dooropen');
-      setTimeout(function () { setHint('Tap the gift 🎁'); }, 2500);
+      setTimeout(function () { if (step === 2) setHint('Tap the gift 🎁'); }, 2500);
     } else if (step === 2) {
       step = 3;
       setHint('');
